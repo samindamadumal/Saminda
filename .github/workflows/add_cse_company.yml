@@ -26,8 +26,13 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
-
+        run: |
+            if [ -f requirements.txt ]; then
+              pip install -r requirements.txt
+            else
+              pip install requests pandas google-genai pydantic supabase pypdf
+            fi
+       
       - name: Fetch latest trade summary & run pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -4,7 +4,7 @@
   "sector": "MANUFACTURING",
   "as_of_financials": "2026-09-30",
   "market_price": null,
-  "market_source": "trade_summary.csv",
+  "market_source": "2026-12-20.csv",
   "price_stale": true,
   "price_source": "no_recent_trades",
   "ttm_eps": 20.5,

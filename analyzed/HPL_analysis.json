@@ -4,7 +4,9 @@
   "sector": "PLANTATION",
   "as_of_financials": "2026-09-30",
   "market_price": 23.0,
-  "market_source": "trade_summary.csv",
+  "market_source": "2026-12-20.csv",
+  "price_stale": false,
+  "price_source": "trade_summary_csv",
   "ttm_eps": 2.17,
   "nav_per_share": 22.74,
   "ttm_flows_lkr": {

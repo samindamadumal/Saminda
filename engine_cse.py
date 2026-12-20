@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 EXTRACTED_DIR = Path("extracted")
+DATA_DIR = Path("data")
 OUTPUT_DIR = Path("analyzed")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -84,13 +85,10 @@ def score_metric(metric: str, value: float | None, sector: str) -> str:
         return "light_red_berry_1"
 
 
-def load_price_from_csv(csv_path: Path, symbol: str) -> dict:
-    """
-    Find the closing/last traded price for `symbol` in a CSE daily trade summary CSV.
-    Prefers .X0000 when present, otherwise falls back to exact match or .N0000.
-    """
+def _scan_csv_for_symbol(csv_path: Path, symbol: str) -> dict | None:
+    """Return best candidate row for `symbol` in a single CSV, or None."""
     if not csv_path.exists():
-        raise FileNotFoundError(f"CSV file not found: {csv_path}")
+        return None
 
     target_full = symbol.upper().strip()
     target_short = target_full.split(".")[0]
@@ -123,20 +121,79 @@ def load_price_from_csv(csv_path: Path, symbol: str) -> dict:
             )
             if raw_price is None or raw_price == "":
                 continue
-            price = float(str(raw_price).replace(",", ""))
+            try:
+                price = float(str(raw_price).replace(",", ""))
+            except ValueError:
+                continue
             candidates.append((priority, sym, price, norm))
 
-    if candidates:
-        candidates.sort(key=lambda t: t[0], reverse=True)
-        _, sym, price, norm = candidates[0]
-        return {
-            "symbol_matched": sym,
-            "price": price,
-            "raw_volume": norm.get("sharevolume") or norm.get("volume") or norm.get("qty"),
-            "source_csv": csv_path.name,
-        }
+    if not candidates:
+        return None
 
-    raise ValueError(f"Symbol {symbol} not found in {csv_path}")
+    candidates.sort(key=lambda t: t[0], reverse=True)
+    _, sym, price, norm = candidates[0]
+    return {
+        "symbol_matched": sym,
+        "price": price,
+        "raw_volume": norm.get("sharevolume") or norm.get("volume") or norm.get("qty"),
+        "source_csv": csv_path.name,
+    }
+
+
+def load_price_from_csv(csv_path: Path, symbol: str) -> dict:
+    """
+    Find the closing/last traded price for `symbol` in a CSE daily trade summary CSV.
+    Prefers .X0000 when present, otherwise exact match or .N0000.
+    Falls back to prior trade summary CSVs, cached analysis JSON, or None (non-traded day).
+    """
+    hit = _scan_csv_for_symbol(csv_path, symbol)
+    if hit:
+        hit["price_stale"] = False
+        hit["price_source"] = "trade_summary_csv"
+        return hit
+
+    # Fallback 1: most recent historical trade summary CSVs
+    history_dir = DATA_DIR / "trade_summaries"
+    if history_dir.exists():
+        prior_csvs = sorted(
+            [p for p in history_dir.glob("*.csv") if p.resolve() != csv_path.resolve()],
+            reverse=True,
+        )
+        for prior in prior_csvs:
+            hit = _scan_csv_for_symbol(prior, symbol)
+            if hit:
+                hit["price_stale"] = True
+                hit["price_source"] = f"history:{prior.name}"
+                return hit
+
+    # Fallback 2: previously saved analyzed/<SHORT>_analysis.json
+    short_code = symbol.upper().strip().split(".")[0]
+    prev_analysis = OUTPUT_DIR / f"{short_code}_analysis.json"
+    if prev_analysis.exists():
+        try:
+            prev_data = json.loads(prev_analysis.read_text(encoding="utf-8"))
+            cached_price = prev_data.get("market_price")
+            if cached_price is not None:
+                return {
+                    "symbol_matched": prev_data.get("symbol_matched_in_csv"),
+                    "price": float(cached_price),
+                    "raw_volume": None,
+                    "source_csv": prev_data.get("market_source") or prev_analysis.name,
+                    "price_stale": True,
+                    "price_source": f"cache:{prev_analysis.name}",
+                }
+        except (OSError, ValueError, TypeError):
+            pass
+
+    # Fallback 3: no trades on last day and no prior price -> don't crash the pipeline
+    return {
+        "symbol_matched": None,
+        "price": None,
+        "raw_volume": None,
+        "source_csv": csv_path.name if csv_path.exists() else None,
+        "price_stale": True,
+        "price_source": "no_recent_trades",
+    }
 
 
 def compute_ttm_flow(records: list[dict], field: str) -> float | None:
@@ -313,6 +370,8 @@ def analyze(symbol: str, csv_path: Path, sector: str = DEFAULT_SECTOR) -> dict:
         "as_of_financials": latest_bs.get("period_end"),
         "market_price": price,
         "market_source": market["source_csv"],
+        "price_stale": market["price_stale"],
+        "price_source": market["price_source"],
         "ttm_eps": ttm_eps,
         "nav_per_share": navps,
         "ttm_flows_lkr": {
@@ -345,7 +404,8 @@ def main():
     sector = sys.argv[3] if len(sys.argv) > 3 else DEFAULT_SECTOR
 
     res = analyze(symbol, csv_path, sector)
-    print(f"\n=== {res['symbol']} ({res['sector']}) | Price: Rs. {res['market_price']} ===")
+    price_label = f"Rs. {res['market_price']}" if res["market_price"] is not None else "N/A (no recent trades)"
+    print(f"\n=== {res['symbol']} ({res['sector']}) | Price: {price_label} | Source: {res['price_source']} ===")
     for k, v in res["ratios"].items():
         print(f"  {k:<16}: {str(v):<10}  [{res['color_tiers'][k]}]")
     print(f"  {'ttm_fcf (LKR)':<16}: {res['ttm_flows_lkr']['free_cash_flow']}")

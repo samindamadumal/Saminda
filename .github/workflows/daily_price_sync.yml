@@ -1,0 +1,86 @@
+name: Daily CSE Price Sync
+
+on:
+  schedule:
+    - cron: "30 10 * * 1-5" # 16:00 Asia/Colombo (UTC+05:30), Mon-Fri
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Fetch latest trade summary & refresh all tracked companies
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python fetch_trade_summary.py
+          LATEST_CSV=$(ls -t data/trade_summaries/*.csv 2>/dev/null | head -n 1)
+          if [ -z "$LATEST_CSV" ] && [ -f trade_summary.csv ]; then
+            LATEST_CSV="trade_summary.csv"
+          fi
+          echo "Using CSV: $LATEST_CSV"
+          export LATEST_CSV
+
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          import urllib.request
+
+          url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+          key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
+          companies = []
+
+          if url and key:
+              req = urllib.request.Request(
+                  f"{url}/rest/v1/companies?select=symbol,sector",
+                  headers={"apikey": key, "Authorization": f"Bearer {key}"},
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  companies = json.loads(resp.read().decode("utf-8"))
+
+          if not companies:
+              for p in sorted(Path("extracted").glob("*_financials.json")):
+                  short = p.stem.replace("_financials", "")
+                  companies.append({"symbol": f"{short}.N0000", "sector": "DEFAULT"})
+
+          csv_path = os.environ.get("LATEST_CSV") or "trade_summary.csv"
+
+          for c in companies:
+              sym = c["symbol"]
+              sector = (c.get("sector") or "DEFAULT").upper()
+              print(f"Refreshing {sym} ({sector})...")
+              subprocess.run(
+                  [sys.executable, "engine_cse.py", sym, csv_path, sector],
+                  check=False,
+              )
+
+          if Path("sync_supabase.py").exists():
+              subprocess.run([sys.executable, "sync_supabase.py"], check=True)
+          PY
+
+      - name: Commit updated CSV and analysis artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: daily CSE price & valuation sync"
+            git push
+          fi

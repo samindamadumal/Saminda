@@ -1,12 +1,12 @@
 {
   "symbol": "REXP.N0000",
-  "symbol_matched_in_csv": null,
+  "symbol_matched_in_csv": "REXP.N0000",
   "sector": "MANUFACTURING",
   "as_of_financials": "2026-09-30",
-  "market_price": null,
-  "market_source": "2026-12-20.csv",
-  "price_stale": true,
-  "price_source": "no_recent_trades",
+  "market_price": 295.0,
+  "market_source": "2026-12-21.csv",
+  "price_stale": false,
+  "price_source": "trade_summary_csv",
   "ttm_eps": 20.5,
   "nav_per_share": 334.61,
   "ttm_flows_lkr": {
@@ -17,8 +17,8 @@
     "free_cash_flow": 699861000.0
   },
   "ratios": {
-    "pe": null,
-    "pbv": null,
+    "pe": 14.39,
+    "pbv": 0.88,
     "roe_pct": 6.13,
     "roa_pct": 2.07,
     "debt_to_equity": 1.29,
@@ -26,8 +26,8 @@
     "fcf_per_share": 62.69
   },
   "color_tiers": {
-    "pe": "N/A",
-    "pbv": "N/A",
+    "pe": "light_yellow_1",
+    "pbv": "dark_green_1",
     "roe_pct": "light_red_berry_1",
     "roa_pct": "light_red_berry_1",
     "debt_to_equity": "light_red_berry_1",

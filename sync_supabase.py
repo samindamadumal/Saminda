@@ -92,6 +92,69 @@ def resolve_financials_path(symbol: str) -> Path | None:
     return None
 
 
+def _to_float(val) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        num = float(val)
+        return num if num == num else None  # reject NaN
+    except (TypeError, ValueError):
+        return None
+
+
+def compute_dividend_metrics(
+    ana: dict,
+    series_rows: list[dict],
+    stmt_rows: list[dict],
+    market_price: float | None,
+    ttm_eps: float | None,
+) -> tuple[float | None, float | None, float | None]:
+    """Return (dps_ttm, dividend_yield_pct, dividend_payout_pct) using best available source."""
+    ratios = ana.get("ratios") or {}
+
+    dps_ttm = _to_float(
+        ana.get("dps_ttm")
+        if ana.get("dps_ttm") is not None
+        else ratios.get("dps_ttm")
+    )
+
+    if dps_ttm is None:
+        annual_dps = [
+            _to_float(r.get("dps_per_share"))
+            for r in series_rows
+            if _to_float(r.get("dps_per_share")) is not None
+        ]
+        if annual_dps:
+            dps_ttm = annual_dps[-1]
+
+    if dps_ttm is None:
+        stmt_dps = [
+            _to_float(r.get("dps_per_share"))
+            for r in stmt_rows
+            if _to_float(r.get("dps_per_share")) is not None
+        ]
+        if stmt_dps:
+            dps_ttm = stmt_dps[-1]
+
+    dividend_yield_pct = _to_float(
+        ana.get("dividend_yield_pct")
+        if ana.get("dividend_yield_pct") is not None
+        else ratios.get("dividend_yield_pct")
+    )
+    if dividend_yield_pct is None and dps_ttm is not None and market_price and market_price > 0:
+        dividend_yield_pct = round((dps_ttm / market_price) * 100.0, 2)
+
+    dividend_payout_pct = _to_float(
+        ana.get("dividend_payout_pct")
+        if ana.get("dividend_payout_pct") is not None
+        else ratios.get("dividend_payout_pct")
+    )
+    if dividend_payout_pct is None and dps_ttm is not None and ttm_eps and ttm_eps > 0:
+        dividend_payout_pct = round((dps_ttm / ttm_eps) * 100.0, 2)
+
+    return dps_ttm, dividend_yield_pct, dividend_payout_pct
+
+
 def sync_company(supabase: Client, symbol: str) -> bool:
     symbol = symbol.upper().strip()
     short_code = symbol.split(".")[0]
@@ -181,7 +244,7 @@ def sync_company(supabase: Client, symbol: str) -> bool:
         }
         series_map[(item["symbol"], item["period_end"])] = item
 
-    series_rows = list(series_map.values())
+    series_rows = sorted(list(series_map.values()), key=lambda r: r["period_end"])
     if series_rows:
         supabase.table("annual_summary_5y").upsert(
             series_rows, on_conflict="symbol,period_end"
@@ -190,15 +253,28 @@ def sync_company(supabase: Client, symbol: str) -> bool:
     # 4. Upsert daily valuation snapshot (tolerates market_price = None on non-traded days)
     today_lk = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
     ratios = ana.get("ratios", {})
+    market_price = _to_float(ana.get("market_price"))
+    ttm_eps = _to_float(ana.get("ttm_eps"))
+    dps_ttm, dividend_yield_pct, dividend_payout_pct = compute_dividend_metrics(
+        ana=ana,
+        series_rows=series_rows,
+        stmt_rows=stmt_rows,
+        market_price=market_price,
+        ttm_eps=ttm_eps,
+    )
+
     supabase.table("daily_valuations").upsert(
         {
             "symbol": canonical_symbol,
             "as_of_date": today_lk,
             "symbol_matched_in_csv": ana.get("symbol_matched_in_csv"),
             "as_of_financials": ana.get("as_of_financials"),
-            "market_price": ana.get("market_price"),
-            "ttm_eps": ana.get("ttm_eps"),
+            "market_price": market_price,
+            "ttm_eps": ttm_eps,
             "nav_per_share": ana.get("nav_per_share"),
+            "dps_ttm": dps_ttm,
+            "dividend_yield_pct": dividend_yield_pct,
+            "dividend_payout_pct": dividend_payout_pct,
             "pe": ratios.get("pe"),
             "pbv": ratios.get("pbv"),
             "roe_pct": ratios.get("roe_pct"),
@@ -216,7 +292,8 @@ def sync_company(supabase: Client, symbol: str) -> bool:
 
     print(
         f"[SYNCED] {canonical_symbol} ({sector}): {len(stmt_rows)} statements, "
-        f"{len(series_rows)} 5Y rows, price={ana.get('market_price')} for {today_lk}"
+        f"{len(series_rows)} 5Y rows, price={market_price}, dy={dividend_yield_pct}%, "
+        f"payout={dividend_payout_pct}% for {today_lk}"
     )
     return True
 

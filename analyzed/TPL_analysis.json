@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "TPL.N0000",
   "sector": "PLANTATION",
   "as_of_financials": "2026-09-30",
-  "market_price": 133.75,
-  "market_source": "2026-12-20.csv",
+  "market_price": 130.75,
+  "market_source": "trade_summary.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 19.92,
@@ -17,8 +17,8 @@
     "free_cash_flow": 709876000.0
   },
   "ratios": {
-    "pe": 6.71,
-    "pbv": 0.82,
+    "pe": 6.56,
+    "pbv": 0.8,
     "roe_pct": 12.14,
     "roa_pct": 8.14,
     "debt_to_equity": 0.07,
@@ -27,7 +27,7 @@
   },
   "color_tiers": {
     "pe": "light_yellow_1",
-    "pbv": "light_yellow_1",
+    "pbv": "dark_green_1",
     "roe_pct": "light_yellow_1",
     "roa_pct": "dark_green_1",
     "debt_to_equity": "dark_green_1",

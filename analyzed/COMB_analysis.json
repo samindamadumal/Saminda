@@ -1,7 +1,7 @@
 {
   "symbol": "COMB.X0000",
   "symbol_matched_in_csv": "COMB.X0000",
-  "sector": "BANKING",
+  "sector": "PLANTATION",
   "as_of_financials": "2026-09-30",
   "market_price": 188.5,
   "market_source": "trade_summary.csv",
@@ -29,8 +29,8 @@
     "pe": "dark_green_1",
     "pbv": "light_yellow_1",
     "roe_pct": "dark_green_1",
-    "roa_pct": "dark_green_1",
-    "debt_to_equity": "dark_green_1",
+    "roa_pct": "light_red_berry_1",
+    "debt_to_equity": "light_red_berry_1",
     "current_ratio": "N/A",
     "fcf_per_share": "light_red_berry_1"
   },

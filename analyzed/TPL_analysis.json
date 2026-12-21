@@ -1,7 +1,7 @@
 {
   "symbol": "TPL.N0000",
   "symbol_matched_in_csv": "TPL.N0000",
-  "sector": "PLANTATION",
+  "sector": "DIVERSIFIED FINANCIALS",
   "as_of_financials": "2026-09-30",
   "market_price": 130.75,
   "market_source": "trade_summary.csv",
@@ -26,13 +26,13 @@
     "fcf_per_share": 14.94
   },
   "color_tiers": {
-    "pe": "light_yellow_1",
+    "pe": "dark_green_1",
     "pbv": "dark_green_1",
     "roe_pct": "light_yellow_1",
     "roa_pct": "dark_green_1",
     "debt_to_equity": "dark_green_1",
     "current_ratio": "dark_green_1",
-    "fcf_per_share": "light_yellow_1"
+    "fcf_per_share": "dark_green_1"
   },
   "growth_5y_source": "annual_summary_table",
   "series_5y": [

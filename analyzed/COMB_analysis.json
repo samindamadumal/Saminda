@@ -1,0 +1,183 @@
+{
+  "symbol": "COMB.X0000",
+  "symbol_matched_in_csv": "COMB.X0000",
+  "sector": "BANKING",
+  "as_of_financials": "2026-09-30",
+  "market_price": 188.5,
+  "market_source": "trade_summary.csv",
+  "price_stale": false,
+  "price_source": "trade_summary_csv",
+  "ttm_eps": 38.89,
+  "nav_per_share": 224.63,
+  "ttm_flows_lkr": {
+    "revenue": 415477601000.0,
+    "pat_equity_holders": 64127388000.0,
+    "operating_cash_flow": -6749207000.0,
+    "capex_total": 4247241000.0,
+    "free_cash_flow": -10996448000.0
+  },
+  "ratios": {
+    "pe": 4.85,
+    "pbv": 0.84,
+    "roe_pct": 17.26,
+    "roa_pct": 1.65,
+    "debt_to_equity": 0.89,
+    "current_ratio": null,
+    "fcf_per_share": -6.65
+  },
+  "color_tiers": {
+    "pe": "dark_green_1",
+    "pbv": "light_yellow_1",
+    "roe_pct": "dark_green_1",
+    "roa_pct": "dark_green_1",
+    "debt_to_equity": "dark_green_1",
+    "current_ratio": "N/A",
+    "fcf_per_share": "light_red_berry_1"
+  },
+  "growth_5y_source": "annual_statements_fallback",
+  "series_5y": [
+    {
+      "fiscal_year": "2025",
+      "period_end": "2025-12-31",
+      "revenue": 365180892000.0,
+      "pat_equity_holders": 60110183000.0,
+      "equity_attributable_to_owners": 332066425000.0,
+      "basic_eps_cumulative": 36.86,
+      "dps_per_share": 10.5,
+      "yoy_pct": {
+        "revenue": null,
+        "pat_equity_holders": null,
+        "equity_attributable_to_owners": null,
+        "basic_eps_cumulative": null,
+        "dps_per_share": null
+      }
+    }
+  ],
+  "growth_5y": {
+    "revenue": {
+      "label": "Revenue",
+      "years_analyzed": 1,
+      "latest_yoy_pct": null,
+      "cagr_pct": null,
+      "yoy_series_pct": [
+        null
+      ]
+    },
+    "pat_equity_holders": {
+      "label": "Profit After Tax",
+      "years_analyzed": 1,
+      "latest_yoy_pct": null,
+      "cagr_pct": null,
+      "yoy_series_pct": [
+        null
+      ]
+    },
+    "equity_attributable_to_owners": {
+      "label": "Total Equity",
+      "years_analyzed": 1,
+      "latest_yoy_pct": null,
+      "cagr_pct": null,
+      "yoy_series_pct": [
+        null
+      ]
+    },
+    "basic_eps_cumulative": {
+      "label": "EPS",
+      "years_analyzed": 1,
+      "latest_yoy_pct": null,
+      "cagr_pct": null,
+      "yoy_series_pct": [
+        null
+      ]
+    },
+    "dps_per_share": {
+      "label": "DPS",
+      "years_analyzed": 1,
+      "latest_yoy_pct": null,
+      "cagr_pct": null,
+      "yoy_series_pct": [
+        null
+      ]
+    }
+  },
+  "bar_charts": {
+    "chart_type": "bar",
+    "labels": [
+      "2025"
+    ],
+    "absolute_bars": {
+      "revenue": {
+        "label": "Revenue",
+        "unit": "LKR",
+        "values": [
+          365180892000.0
+        ]
+      },
+      "pat_equity_holders": {
+        "label": "Profit After Tax",
+        "unit": "LKR",
+        "values": [
+          60110183000.0
+        ]
+      },
+      "equity_attributable_to_owners": {
+        "label": "Total Equity",
+        "unit": "LKR",
+        "values": [
+          332066425000.0
+        ]
+      },
+      "basic_eps_cumulative": {
+        "label": "EPS",
+        "unit": "LKR_PER_SHARE",
+        "values": [
+          36.86
+        ]
+      },
+      "dps_per_share": {
+        "label": "DPS",
+        "unit": "LKR_PER_SHARE",
+        "values": [
+          10.5
+        ]
+      }
+    },
+    "yoy_growth_bars": {
+      "revenue": {
+        "label": "Revenue YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null
+        ]
+      },
+      "pat_equity_holders": {
+        "label": "Profit After Tax YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null
+        ]
+      },
+      "equity_attributable_to_owners": {
+        "label": "Total Equity YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null
+        ]
+      },
+      "basic_eps_cumulative": {
+        "label": "EPS YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null
+        ]
+      },
+      "dps_per_share": {
+        "label": "DPS YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null
+        ]
+      }
+    }
+  }
+}

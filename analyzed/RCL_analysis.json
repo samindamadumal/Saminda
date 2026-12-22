@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "RCL.N0000",
   "sector": "MANUFACTURING",
   "as_of_financials": "2026-09-30",
-  "market_price": 42.5,
-  "market_source": "trade_summary.csv",
+  "market_price": 42.1,
+  "market_source": "2026-12-22.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 6.88,
@@ -17,8 +17,8 @@
     "free_cash_flow": -281837168.0
   },
   "ratios": {
-    "pe": 6.18,
-    "pbv": 0.82,
+    "pe": 6.12,
+    "pbv": 0.81,
     "roe_pct": 13.25,
     "roa_pct": 6.01,
     "debt_to_equity": 0.65,

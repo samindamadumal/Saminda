@@ -1,10 +1,10 @@
 {
   "symbol": "SAMP.N0000",
   "symbol_matched_in_csv": "SAMP.N0000",
-  "sector": "BANKING",
+  "sector": "BANKS",
   "as_of_financials": "2026-09-30",
   "market_price": 149.5,
-  "market_source": "2026-12-21.csv",
+  "market_source": "2026-12-22.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 30.66,
@@ -27,10 +27,10 @@
   },
   "color_tiers": {
     "pe": "dark_green_1",
-    "pbv": "light_yellow_1",
+    "pbv": "dark_green_1",
     "roe_pct": "dark_green_1",
-    "roa_pct": "dark_green_1",
-    "debt_to_equity": "dark_green_1",
+    "roa_pct": "light_red_berry_1",
+    "debt_to_equity": "light_yellow_1",
     "current_ratio": "N/A",
     "fcf_per_share": "light_red_berry_1"
   },

@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "AAIC.N0000",
   "sector": "DIVERSIFIED FINANCIALS",
   "as_of_financials": "2026-09-30",
-  "market_price": 73.6,
-  "market_source": "trade_summary.csv",
+  "market_price": 74.3,
+  "market_source": "2026-12-23.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 12.41,
@@ -17,8 +17,8 @@
     "free_cash_flow": 8614421000.0
   },
   "ratios": {
-    "pe": 5.93,
-    "pbv": 1.84,
+    "pe": 5.99,
+    "pbv": 1.86,
     "roe_pct": 31.04,
     "roa_pct": 4.8,
     "debt_to_equity": 0.44,

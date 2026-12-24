@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "CTC.N0000",
   "sector": "FOOD, BEVERAGE & TOBACCO",
   "as_of_financials": "2026-09-30",
-  "market_price": 1839.5,
-  "market_source": "2026-12-23.csv",
+  "market_price": 1838.25,
+  "market_source": "2026-12-24.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 161.08,
@@ -17,8 +17,8 @@
     "free_cash_flow": 26818707000.0
   },
   "ratios": {
-    "pe": 11.42,
-    "pbv": 32.22,
+    "pe": 11.41,
+    "pbv": 32.19,
     "roe_pct": 282.11,
     "roa_pct": 64.62,
     "debt_to_equity": 0.0,

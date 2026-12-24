@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "REXP.N0000",
   "sector": "MANUFACTURING",
   "as_of_financials": "2026-09-30",
-  "market_price": 295.0,
-  "market_source": "2026-12-23.csv",
+  "market_price": 297.0,
+  "market_source": "2026-12-24.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 20.5,
@@ -17,8 +17,8 @@
     "free_cash_flow": 699861000.0
   },
   "ratios": {
-    "pe": 14.39,
-    "pbv": 0.88,
+    "pe": 14.49,
+    "pbv": 0.89,
     "roe_pct": 6.13,
     "roa_pct": 2.07,
     "debt_to_equity": 1.29,

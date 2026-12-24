@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "SAMP.N0000",
   "sector": "BANKS",
   "as_of_financials": "2026-09-30",
-  "market_price": 149.5,
-  "market_source": "2026-12-23.csv",
+  "market_price": 150.0,
+  "market_source": "2026-12-24.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 30.66,
@@ -17,8 +17,8 @@
     "free_cash_flow": -84121193000.0
   },
   "ratios": {
-    "pe": 4.88,
-    "pbv": 0.86,
+    "pe": 4.89,
+    "pbv": 0.87,
     "roe_pct": 17.71,
     "roa_pct": 1.53,
     "debt_to_equity": 0.74,

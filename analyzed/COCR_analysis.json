@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "COCR.N0000",
   "sector": "DIVERSIFIED FINANCIALS",
   "as_of_financials": "2026-09-30",
-  "market_price": 93.7,
-  "market_source": "2026-12-23.csv",
+  "market_price": 93.9,
+  "market_source": "2026-12-24.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 29.28,
@@ -17,7 +17,7 @@
     "free_cash_flow": 369572137.0
   },
   "ratios": {
-    "pe": 3.2,
+    "pe": 3.21,
     "pbv": 0.81,
     "roe_pct": 25.25,
     "roa_pct": 7.03,

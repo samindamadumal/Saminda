@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "HPL.N0000",
   "sector": "PLANTATION",
   "as_of_financials": "2026-09-30",
-  "market_price": 23.6,
-  "market_source": "2026-12-23.csv",
+  "market_price": 23.2,
+  "market_source": "2026-12-24.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 2.17,
@@ -17,8 +17,8 @@
     "free_cash_flow": 462215000.0
   },
   "ratios": {
-    "pe": 10.88,
-    "pbv": 1.04,
+    "pe": 10.69,
+    "pbv": 1.02,
     "roe_pct": 9.53,
     "roa_pct": 5.76,
     "debt_to_equity": 0.21,

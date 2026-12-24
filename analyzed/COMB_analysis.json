@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "COMB.X0000",
   "sector": "BANKS",
   "as_of_financials": "2026-09-30",
-  "market_price": 188.75,
-  "market_source": "2026-12-23.csv",
+  "market_price": 189.5,
+  "market_source": "2026-12-24.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 38.89,
@@ -17,7 +17,7 @@
     "free_cash_flow": -10996448000.0
   },
   "ratios": {
-    "pe": 4.85,
+    "pe": 4.87,
     "pbv": 0.84,
     "roe_pct": 17.26,
     "roa_pct": 1.65,

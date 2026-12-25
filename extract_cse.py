@@ -18,103 +18,117 @@ CURRENCY_MULT = {
     "LKR": 1.0,
     "LKR_THOUSANDS": 1_000.0,
     "LKR_MILLIONS": 1_000_000.0,
+    "LKR_BILLIONS": 1_000_000_000.0,
     "UNKNOWN": 1.0,
 }
 
+ReportBasis = Literal["CONSOLIDATED", "COMPANY", "BANK"]
+
 
 class ConsolidatedStatement(BaseModel):
+    report_basis: ReportBasis = Field(
+        default="CONSOLIDATED",
+        description="CONSOLIDATED (Group) if available, otherwise COMPANY or BANK",
+    )
     report_type: Literal["ANNUAL", "QUARTERLY_INTERIM"]
     period_end: str = Field(description="Period end date in YYYY-MM-DD format")
     period_months: int = Field(description="Cumulative months covered: 3, 6, 9, or 12")
-    currency_unit: Literal["LKR", "LKR_THOUSANDS", "LKR_MILLIONS", "UNKNOWN"]
-    revenue: float | None = Field(default=None, description="Group revenue for the period")
+    currency_unit: Literal["LKR", "LKR_THOUSANDS", "LKR_MILLIONS", "LKR_BILLIONS", "UNKNOWN"]
+    revenue: float | None = Field(default=None, description="Revenue / turnover / gross income for the period")
     operating_profit_ebit: float | None = Field(
         default=None,
-        description="Group operating profit / Results from operating activities / EBIT",
+        description="Operating profit / Results from operating activities / EBIT",
     )
     finance_costs: float | None = Field(
         default=None,
-        description="Group finance expenses / finance costs (excluding lease interest if reported separately)",
+        description="Finance expenses / finance costs (excluding lease interest if reported separately)",
     )
     lease_interest_expense: float | None = Field(
         default=None,
-        description="Group interest paid on government and other leases, if shown separately",
+        description="Interest paid on government and other leases, if shown separately",
     )
-    profit_after_tax_group: float | None = Field(default=None, description="Group Profit After Tax (total)")
+    profit_after_tax_group: float | None = Field(default=None, description="Profit After Tax (total)")
     pat_equity_holders: float | None = Field(
         default=None,
-        description="Group Profit After Tax attributable to equity holders of the parent",
+        description="Profit After Tax attributable to equity holders (or Net Profit in standalone/bank summaries)",
     )
     basic_eps_cumulative: float | None = Field(
         default=None,
-        description="Group Basic EPS (LKR per share) for the cumulative period_months",
+        description="Basic EPS (LKR per share) for the cumulative period_months",
     )
     dps_per_share: float | None = Field(
         default=None,
         description="Dividend per share (LKR) for the period if disclosed",
     )
-    total_assets: float | None = Field(default=None, description="Group Total Assets")
+    total_assets: float | None = Field(default=None, description="Total Assets")
     total_equity: float | None = Field(
         default=None,
-        description="Group Total Equity (including Stated Capital, Reserves, and Non-Controlling Interest if any)",
+        description="Total Equity (including Stated Capital, Reserves, and Non-Controlling Interest if any)",
     )
     equity_attributable_to_owners: float | None = Field(
         default=None,
-        description="Group Total Equity attributable to equity holders of the parent, including Stated Capital and all reserves",
+        description="Total Equity attributable to equity holders / Shareholders' Funds",
     )
     total_debt: float | None = Field(
         default=None,
         description=(
-            "Sum of ALL Group interest-bearing borrowings: non-current & current bank loans/borrowings, "
+            "Sum of ALL interest-bearing borrowings: non-current & current bank loans/borrowings, "
             "debentures, non-current & current lease liabilities, and bank overdrafts. "
             "Exclude trade payables, deferred income, deferred tax, and retirement benefit obligations."
         ),
     )
-    current_assets: float | None = Field(default=None, description="Group Current Assets")
-    current_liabilities: float | None = Field(default=None, description="Group Current Liabilities")
-    nav_per_share: float | None = Field(default=None, description="Group Net Assets Value per share (LKR)")
-    operating_cash_flow: float | None = Field(default=None, description="Group net cash from operating activities")
+    current_assets: float | None = Field(default=None, description="Current Assets")
+    current_liabilities: float | None = Field(default=None, description="Current Liabilities")
+    nav_per_share: float | None = Field(default=None, description="Net Assets Value per share (LKR)")
+    operating_cash_flow: float | None = Field(default=None, description="Net cash from operating activities")
     field_development_expenditure: float | None = Field(
         default=None,
-        description="Group field development / biological asset expenditure from investing cash flows (positive number), or null",
+        description="Field development / biological asset expenditure from investing cash flows (positive), or null",
     )
     ppe_purchase: float | None = Field(
         default=None,
-        description="Group purchase of property, plant & equipment and intangibles from investing cash flows (positive number), or null",
+        description="Purchase of property, plant & equipment and intangibles from investing cash flows (positive), or null",
     )
     capex_total: float | None = Field(
         default=None,
-        description="Total Group CapEx = field_development_expenditure + ppe_purchase (positive number)",
+        description="Total CapEx = field_development_expenditure + ppe_purchase (positive)",
     )
     is_scanned_or_low_confidence: bool = Field(
         default=False,
-        description="True if scanned/image-only, blurry, or missing key consolidated lines",
+        description="True if scanned/image-only, blurry, or missing key figures",
     )
     notes: str | None = Field(default=None, description="Restatements, unit notes, or caveats")
 
 
 class MultiYearSummaryYear(BaseModel):
-    fiscal_year: str = Field(description="Fiscal year label, e.g. 2025/26 or 2026")
+    fiscal_year: str = Field(description="Fiscal year label, e.g. 2025/26 or 2025")
     period_end: str = Field(description="Fiscal year-end date in YYYY-MM-DD format")
-    revenue: float | None = Field(default=None, description="Raw Group revenue from summary table")
+    revenue: float | None = Field(
+        default=None,
+        description="Raw revenue / Net Turnover / Gross Income from summary table",
+    )
     pat_equity_holders: float | None = Field(
         default=None,
-        description="Raw Group Profit After Tax (attributable to equity holders if split, else total PAT)",
+        description="Raw Profit After Tax / Net Profit / Profit for the year from summary table",
     )
     equity_attributable_to_owners: float | None = Field(
         default=None,
-        description="Raw Group Total Equity / Shareholders' Funds from summary table",
+        description="Raw Total Equity / Shareholders' Funds / Net Assets from summary table",
     )
     basic_eps_cumulative: float | None = Field(default=None, description="Basic EPS (LKR per share)")
     dps_per_share: float | None = Field(default=None, description="Dividend per share (LKR per share)")
 
 
 class AnnualSummaryExtraction(BaseModel):
+    report_basis: ReportBasis = Field(
+        default="CONSOLIDATED",
+        description="CONSOLIDATED if Group/Consolidated summary was used; otherwise COMPANY or BANK",
+    )
     source_table: Literal["TEN_YEAR_SUMMARY", "FIVE_YEAR_SUMMARY", "NONE"] = "NONE"
-    currency_unit: Literal["LKR", "LKR_THOUSANDS", "LKR_MILLIONS", "UNKNOWN"] = "LKR_THOUSANDS"
+    currency_unit: Literal["LKR", "LKR_THOUSANDS", "LKR_MILLIONS", "LKR_BILLIONS", "UNKNOWN"] = "LKR_THOUSANDS"
     years: list[MultiYearSummaryYear] = Field(
         default_factory=list,
-        description="Up to the 5 most recent annual summary rows, ordered oldest to newest",
+        description="Up to the 10 most recent annual summary rows (prefer 5Y/10Y), ordered oldest to newest",
     )
 
 
@@ -147,8 +161,23 @@ def normalize_to_lkr(stmt: ConsolidatedStatement) -> dict:
     return data
 
 
-def normalize_summary_5y(summary: AnnualSummaryExtraction, source_file: str) -> list[dict]:
-    """Normalize up to 5 latest summary years to LKR for web bar charts."""
+def has_any_metric(row: dict) -> bool:
+    keys = [
+        "revenue",
+        "pat_equity_holders",
+        "equity_attributable_to_owners",
+        "basic_eps_cumulative",
+        "dps_per_share",
+    ]
+    return any(row.get(k) is not None for k in keys)
+
+
+def normalize_summary_rows(
+    summary: AnnualSummaryExtraction,
+    source_file: str,
+    max_years: int = 10,
+) -> list[dict]:
+    """Normalize summary years to LKR, drop empty rows, and keep basis metadata."""
     mult = CURRENCY_MULT[summary.currency_unit]
     money_fields = ["revenue", "pat_equity_holders", "equity_attributable_to_owners"]
 
@@ -158,14 +187,16 @@ def normalize_summary_5y(summary: AnnualSummaryExtraction, source_file: str) -> 
         for f in money_fields:
             if d[f] is not None:
                 d[f] = round(d[f] * mult, 2)
+        d["report_basis"] = summary.report_basis
         d["currency_unit_raw"] = summary.currency_unit
         d["scale_multiplier_applied"] = mult
         d["source_table"] = summary.source_table
         d["source_file"] = source_file
-        rows.append(d)
+        if has_any_metric(d):
+            rows.append(d)
 
     rows.sort(key=lambda r: r.get("period_end", ""))
-    return rows[-5:]
+    return rows[-max_years:]
 
 
 def run_sanity_checks(record: dict) -> list[str]:
@@ -222,14 +253,17 @@ def extract_pdf(client: genai.Client, pdf_path: Path) -> tuple[dict, list[dict]]
     uploaded = client.files.upload(file=str(pdf_path))
     try:
         prompt = f"""
-        Extract ONLY the GROUP (Consolidated) financial statement figures from this CSE PDF: {pdf_path.name}.
+        Extract financial statement figures from this CSE PDF: {pdf_path.name}.
+        Basis priority:
+        1. Prefer CONSOLIDATED (Group) figures if present.
+        2. If no Consolidated/Group figures exist, fall back to COMPANY or BANK figures and set report_basis accordingly.
         Strict rules:
-        - Never use Company-only columns if Group/Consolidated columns are present.
-        - Report currency_unit accurately (LKR, LKR_THOUSANDS, or LKR_MILLIONS). Do NOT multiply currency fields yourself.
-        - equity_attributable_to_owners MUST be Total Equity attributable to equity holders of the parent (INCLUDING Stated Capital and all reserves).
-        - total_debt MUST be the sum of non-current & current bank loans/borrowings, debentures, non-current & current lease liabilities, and bank overdrafts. Exclude trade payables, deferred income, deferred tax, and retirement benefit obligations.
+        - Never mix Group and Company columns in the same statement.
+        - Report currency_unit accurately (LKR, LKR_THOUSANDS, LKR_MILLIONS, or LKR_BILLIONS). Do NOT multiply currency fields yourself.
+        - Map synonyms cleanly: Net Turnover / Gross Income -> revenue; Net Profit / Profit for the year -> pat_equity_holders; Shareholders Funds / Total Equity -> equity_attributable_to_owners.
+        - total_debt MUST be the sum of interest-bearing borrowings (loans, debentures, leases, overdrafts), excluding trade payables, tax, and retirement obligations.
         - Keep basic_eps_cumulative, dps_per_share, and nav_per_share in LKR per share.
-        - For CapEx, report field_development_expenditure, ppe_purchase, and capex_total as POSITIVE numbers from Cash Flows from Investing Activities.
+        - For CapEx, report field_development_expenditure, ppe_purchase, and capex_total as POSITIVE numbers.
         - Set is_scanned_or_low_confidence=true if pages are scanned images without selectable text or figures are ambiguous.
         """
         resp = call_with_retry(client, [uploaded, prompt], ConsolidatedStatement, pdf_path.name)
@@ -238,26 +272,32 @@ def extract_pdf(client: genai.Client, pdf_path: Path) -> tuple[dict, list[dict]]
         record["source_file"] = pdf_path.name
         record["sanity_warnings"] = run_sanity_checks(record)
 
-        summary_5y = []
+        summary_rows = []
         if pdf_path.name.upper().startswith("ANNUAL_"):
             summary_prompt = f"""
             Locate the Ten-Year Summary (preferred) or Five-Year Summary table in this annual report: {pdf_path.name}.
-            Extract ONLY the 5 MOST RECENT fiscal years of GROUP data into `years` (oldest to newest):
-            - fiscal_year, period_end (YYYY-MM-DD)
-            - revenue, pat_equity_holders, equity_attributable_to_owners (raw table numbers, do not multiply)
-            - basic_eps_cumulative, dps_per_share (in LKR per share)
+            Basis priority:
+            1. If a Consolidated / Group 5Y or 10Y summary exists, extract it and set report_basis="CONSOLIDATED".
+            2. If NO Consolidated/Group summary exists (e.g., only "TEN YEAR SUMMARY - COMPANY" or "Decade at a glance - Bank"), extract that table instead and set report_basis="COMPANY" or "BANK".
+            Synonym mapping (Sri Lankan reports use varied terms):
+            - revenue: Net Turnover, Turnover, Gross Income, Revenue
+            - pat_equity_holders: Net Profit, Profit for the year, PAT
+            - equity_attributable_to_owners: Shareholders Funds, Total Equity, Net Assets
+            - basic_eps_cumulative: Earnings Per Share (Rs.), EPS
+            - dps_per_share: Dividend per Share (Rs.), DPS
+            Extract up to the 10 most recent fiscal years (oldest to newest) with raw table values (do NOT multiply).
             Set source_table to TEN_YEAR_SUMMARY, FIVE_YEAR_SUMMARY, or NONE if absent.
             """
             s_resp = call_with_retry(
                 client,
                 [uploaded, summary_prompt],
                 AnnualSummaryExtraction,
-                f"{pdf_path.name} [5Y summary]",
+                f"{pdf_path.name} [summary fallback]",
             )
             s_parsed = AnnualSummaryExtraction.model_validate_json(s_resp.text)
-            summary_5y = normalize_summary_5y(s_parsed, pdf_path.name)
+            summary_rows = normalize_summary_rows(s_parsed, pdf_path.name, max_years=10)
 
-        return record, summary_5y
+        return record, summary_rows
     finally:
         try:
             client.files.delete(name=uploaded.name)
@@ -341,14 +381,14 @@ def main():
         raise FileNotFoundError(f"No PDFs found in {pdf_dir}. Run: py download_cse.py {symbol}")
 
     existing_by_file = {}
-    summary_5y = []
+    summary_rows = []
     if out_path.exists():
         try:
             prev = json.loads(out_path.read_text(encoding="utf-8"))
             for r in prev.get("statements", []):
                 if r.get("source_file"):
                     existing_by_file[r["source_file"]] = r
-            summary_5y = prev.get("summary_5y", [])
+            summary_rows = [r for r in prev.get("summary_5y", []) if has_any_metric(r)]
         except Exception:
             pass
 
@@ -359,16 +399,16 @@ def main():
             results.append(existing_by_file[pdf.name])
             continue
         print(f"Extracting {pdf.name}...")
-        rec, extracted_5y = extract_pdf(client, pdf)
+        rec, extracted_rows = extract_pdf(client, pdf)
         if rec.get("sanity_warnings"):
             print(f"  [SANITY WARN] {pdf.name}: {rec['sanity_warnings']}")
-        if extracted_5y:
-            summary_5y = extracted_5y
+        if extracted_rows:
+            summary_rows = extracted_rows
         results.append(rec)
         payload = {
             "symbol": symbol,
             "ttm_summary": compute_ttm_eps_from_records(results),
-            "summary_5y": summary_5y,
+            "summary_5y": summary_rows,
             "statements": results,
         }
         out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -377,11 +417,11 @@ def main():
     payload = {
         "symbol": symbol,
         "ttm_summary": compute_ttm_eps_from_records(results),
-        "summary_5y": summary_5y,
+        "summary_5y": summary_rows,
         "statements": results,
     }
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Saved {out_path} (5Y summary rows: {len(summary_5y)})")
+    print(f"Saved {out_path} (summary rows: {len(summary_rows)})")
     print("TTM summary:", payload["ttm_summary"])
 
 

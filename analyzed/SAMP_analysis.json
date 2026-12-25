@@ -4,7 +4,7 @@
   "sector": "BANKS",
   "as_of_financials": "2026-09-30",
   "market_price": 150.0,
-  "market_source": "2026-12-24.csv",
+  "market_source": "2026-12-25.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 30.66,

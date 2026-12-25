@@ -1,7 +1,7 @@
 {
   "symbol": "COMB.X0000",
   "symbol_matched_in_csv": "COMB.X0000",
-  "sector": "MANUFACTURING",
+  "sector": "BANKS",
   "as_of_financials": "2026-09-30",
   "market_price": 189.5,
   "market_source": "trade_summary.csv",

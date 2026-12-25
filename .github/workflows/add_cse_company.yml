@@ -15,11 +15,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: add-cse-company-main
+  cancel-in-progress: false
+
 jobs:
   add-company:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -27,12 +33,12 @@ jobs:
 
       - name: Install dependencies
         run: |
-            if [ -f requirements.txt ]; then
-              pip install -r requirements.txt
-            else
-              pip install requests pandas google-genai pydantic supabase pypdf
-            fi
-       
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install requests pandas google-genai pydantic supabase pypdf
+          fi
+
       - name: Fetch latest trade summary & run pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -50,5 +56,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --staged --quiet || git commit -m "feat: add ${{ inputs.symbol }} (${{ inputs.sector }})"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "feat: add ${{ inputs.symbol }} (${{ inputs.sector }})"
+            git pull --rebase --autostash origin main
+            git push || (git pull --rebase --autostash origin main && git push)
+          fi

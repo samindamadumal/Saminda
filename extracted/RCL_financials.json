@@ -13,73 +13,7 @@
     },
     "as_of": "2026-09-30"
   },
-  "summary_5y": [
-    {
-      "fiscal_year": "2021/22",
-      "period_end": "2022-03-31",
-      "revenue": null,
-      "pat_equity_holders": null,
-      "equity_attributable_to_owners": null,
-      "basic_eps_cumulative": null,
-      "dps_per_share": null,
-      "currency_unit_raw": "LKR_THOUSANDS",
-      "scale_multiplier_applied": 1000.0,
-      "source_table": "NONE",
-      "source_file": "ANNUAL_1_Annual_Report_as_at_31st_March_2026.pdf"
-    },
-    {
-      "fiscal_year": "2022/23",
-      "period_end": "2023-03-31",
-      "revenue": null,
-      "pat_equity_holders": null,
-      "equity_attributable_to_owners": null,
-      "basic_eps_cumulative": null,
-      "dps_per_share": null,
-      "currency_unit_raw": "LKR_THOUSANDS",
-      "scale_multiplier_applied": 1000.0,
-      "source_table": "NONE",
-      "source_file": "ANNUAL_1_Annual_Report_as_at_31st_March_2026.pdf"
-    },
-    {
-      "fiscal_year": "2023/24",
-      "period_end": "2024-03-31",
-      "revenue": null,
-      "pat_equity_holders": null,
-      "equity_attributable_to_owners": null,
-      "basic_eps_cumulative": null,
-      "dps_per_share": null,
-      "currency_unit_raw": "LKR_THOUSANDS",
-      "scale_multiplier_applied": 1000.0,
-      "source_table": "NONE",
-      "source_file": "ANNUAL_1_Annual_Report_as_at_31st_March_2026.pdf"
-    },
-    {
-      "fiscal_year": "2024/25",
-      "period_end": "2025-03-31",
-      "revenue": null,
-      "pat_equity_holders": null,
-      "equity_attributable_to_owners": null,
-      "basic_eps_cumulative": null,
-      "dps_per_share": null,
-      "currency_unit_raw": "LKR_THOUSANDS",
-      "scale_multiplier_applied": 1000.0,
-      "source_table": "NONE",
-      "source_file": "ANNUAL_1_Annual_Report_as_at_31st_March_2026.pdf"
-    },
-    {
-      "fiscal_year": "2025/26",
-      "period_end": "2026-03-31",
-      "revenue": null,
-      "pat_equity_holders": null,
-      "equity_attributable_to_owners": null,
-      "basic_eps_cumulative": null,
-      "dps_per_share": null,
-      "currency_unit_raw": "LKR_THOUSANDS",
-      "scale_multiplier_applied": 1000.0,
-      "source_table": "NONE",
-      "source_file": "ANNUAL_1_Annual_Report_as_at_31st_March_2026.pdf"
-    }
-  ],
+  "summary_5y": [],
   "statements": [
     {
       "report_type": "ANNUAL",

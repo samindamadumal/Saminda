@@ -1,0 +1,311 @@
+{
+  "symbol": "HNB.X0000",
+  "symbol_matched_in_csv": "HNB.X0000",
+  "sector": "BANKS",
+  "as_of_financials": "2026-09-30",
+  "market_price": 341.75,
+  "market_source": "trade_summary.csv",
+  "price_stale": false,
+  "price_source": "trade_summary_csv",
+  "ttm_eps": 80.79,
+  "nav_per_share": 554.63,
+  "ttm_flows_lkr": {
+    "revenue": 344949694000.0,
+    "pat_equity_holders": 46509980000.0,
+    "operating_cash_flow": -112640571000.0,
+    "capex_total": 2724449000.0,
+    "free_cash_flow": -115365020000.0
+  },
+  "ratios": {
+    "pe": 4.23,
+    "pbv": 0.62,
+    "roe_pct": 14.53,
+    "roa_pct": 1.57,
+    "debt_to_equity": 7.11,
+    "current_ratio": null,
+    "fcf_per_share": -199.83
+  },
+  "color_tiers": {
+    "pe": "dark_green_1",
+    "pbv": "dark_green_1",
+    "roe_pct": "light_yellow_1",
+    "roa_pct": "light_red_berry_1",
+    "debt_to_equity": "light_red_berry_1",
+    "current_ratio": "N/A",
+    "fcf_per_share": "light_red_berry_1"
+  },
+  "growth_5y_source": "annual_summary_table",
+  "series_5y": [
+    {
+      "fiscal_year": "2021",
+      "period_end": "2021-12-31",
+      "revenue": 115047000000.0,
+      "pat_equity_holders": 17300000000.0,
+      "equity_attributable_to_owners": 152041000000.0,
+      "basic_eps_cumulative": 36.18,
+      "dps_per_share": 9.0,
+      "yoy_pct": {
+        "revenue": null,
+        "pat_equity_holders": null,
+        "equity_attributable_to_owners": null,
+        "basic_eps_cumulative": null,
+        "dps_per_share": null
+      }
+    },
+    {
+      "fiscal_year": "2022",
+      "period_end": "2022-12-31",
+      "revenue": 242412000000.0,
+      "pat_equity_holders": 14033000000.0,
+      "equity_attributable_to_owners": 159327000000.0,
+      "basic_eps_cumulative": 28.62,
+      "dps_per_share": 5.0,
+      "yoy_pct": {
+        "revenue": 110.71,
+        "pat_equity_holders": -18.88,
+        "equity_attributable_to_owners": 4.79,
+        "basic_eps_cumulative": -20.9,
+        "dps_per_share": -44.44
+      }
+    },
+    {
+      "fiscal_year": "2023",
+      "period_end": "2023-12-31",
+      "revenue": 299139000000.0,
+      "pat_equity_holders": 20353000000.0,
+      "equity_attributable_to_owners": 184977000000.0,
+      "basic_eps_cumulative": 40.68,
+      "dps_per_share": 8.0,
+      "yoy_pct": {
+        "revenue": 23.4,
+        "pat_equity_holders": 45.04,
+        "equity_attributable_to_owners": 16.1,
+        "basic_eps_cumulative": 42.14,
+        "dps_per_share": 60.0
+      }
+    },
+    {
+      "fiscal_year": "2024",
+      "period_end": "2024-12-31",
+      "revenue": 190538000000.0,
+      "pat_equity_holders": 41342000000.0,
+      "equity_attributable_to_owners": 231479000000.0,
+      "basic_eps_cumulative": 76.14,
+      "dps_per_share": 15.0,
+      "yoy_pct": {
+        "revenue": -36.3,
+        "pat_equity_holders": 103.12,
+        "equity_attributable_to_owners": 25.14,
+        "basic_eps_cumulative": 87.17,
+        "dps_per_share": 87.5
+      }
+    },
+    {
+      "fiscal_year": "2025",
+      "period_end": "2025-12-31",
+      "revenue": 243601000000.0,
+      "pat_equity_holders": 45427000000.0,
+      "equity_attributable_to_owners": 270321000000.0,
+      "basic_eps_cumulative": 83.23,
+      "dps_per_share": 20.0,
+      "yoy_pct": {
+        "revenue": 27.85,
+        "pat_equity_holders": 9.88,
+        "equity_attributable_to_owners": 16.78,
+        "basic_eps_cumulative": 9.31,
+        "dps_per_share": 33.33
+      }
+    }
+  ],
+  "growth_5y": {
+    "revenue": {
+      "label": "Revenue",
+      "years_analyzed": 5,
+      "latest_yoy_pct": 27.85,
+      "cagr_pct": 20.63,
+      "yoy_series_pct": [
+        null,
+        110.71,
+        23.4,
+        -36.3,
+        27.85
+      ]
+    },
+    "pat_equity_holders": {
+      "label": "Profit After Tax",
+      "years_analyzed": 5,
+      "latest_yoy_pct": 9.88,
+      "cagr_pct": 27.3,
+      "yoy_series_pct": [
+        null,
+        -18.88,
+        45.04,
+        103.12,
+        9.88
+      ]
+    },
+    "equity_attributable_to_owners": {
+      "label": "Total Equity",
+      "years_analyzed": 5,
+      "latest_yoy_pct": 16.78,
+      "cagr_pct": 15.47,
+      "yoy_series_pct": [
+        null,
+        4.79,
+        16.1,
+        25.14,
+        16.78
+      ]
+    },
+    "basic_eps_cumulative": {
+      "label": "EPS",
+      "years_analyzed": 5,
+      "latest_yoy_pct": 9.31,
+      "cagr_pct": 23.16,
+      "yoy_series_pct": [
+        null,
+        -20.9,
+        42.14,
+        87.17,
+        9.31
+      ]
+    },
+    "dps_per_share": {
+      "label": "DPS",
+      "years_analyzed": 5,
+      "latest_yoy_pct": 33.33,
+      "cagr_pct": 22.09,
+      "yoy_series_pct": [
+        null,
+        -44.44,
+        60.0,
+        87.5,
+        33.33
+      ]
+    }
+  },
+  "bar_charts": {
+    "chart_type": "bar",
+    "labels": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "absolute_bars": {
+      "revenue": {
+        "label": "Revenue",
+        "unit": "LKR",
+        "values": [
+          115047000000.0,
+          242412000000.0,
+          299139000000.0,
+          190538000000.0,
+          243601000000.0
+        ]
+      },
+      "pat_equity_holders": {
+        "label": "Profit After Tax",
+        "unit": "LKR",
+        "values": [
+          17300000000.0,
+          14033000000.0,
+          20353000000.0,
+          41342000000.0,
+          45427000000.0
+        ]
+      },
+      "equity_attributable_to_owners": {
+        "label": "Total Equity",
+        "unit": "LKR",
+        "values": [
+          152041000000.0,
+          159327000000.0,
+          184977000000.0,
+          231479000000.0,
+          270321000000.0
+        ]
+      },
+      "basic_eps_cumulative": {
+        "label": "EPS",
+        "unit": "LKR_PER_SHARE",
+        "values": [
+          36.18,
+          28.62,
+          40.68,
+          76.14,
+          83.23
+        ]
+      },
+      "dps_per_share": {
+        "label": "DPS",
+        "unit": "LKR_PER_SHARE",
+        "values": [
+          9.0,
+          5.0,
+          8.0,
+          15.0,
+          20.0
+        ]
+      }
+    },
+    "yoy_growth_bars": {
+      "revenue": {
+        "label": "Revenue YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null,
+          110.71,
+          23.4,
+          -36.3,
+          27.85
+        ]
+      },
+      "pat_equity_holders": {
+        "label": "Profit After Tax YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null,
+          -18.88,
+          45.04,
+          103.12,
+          9.88
+        ]
+      },
+      "equity_attributable_to_owners": {
+        "label": "Total Equity YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null,
+          4.79,
+          16.1,
+          25.14,
+          16.78
+        ]
+      },
+      "basic_eps_cumulative": {
+        "label": "EPS YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null,
+          -20.9,
+          42.14,
+          87.17,
+          9.31
+        ]
+      },
+      "dps_per_share": {
+        "label": "DPS YoY %",
+        "unit": "PERCENT",
+        "values": [
+          null,
+          -44.44,
+          60.0,
+          87.5,
+          33.33
+        ]
+      }
+    }
+  }
+}

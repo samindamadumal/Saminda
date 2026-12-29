@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "HAYC.N0000",
   "sector": "MANUFACTURING",
   "as_of_financials": "2026-09-30",
-  "market_price": 219.5,
-  "market_source": "2026-12-28.csv",
+  "market_price": 220.0,
+  "market_source": "2026-12-29.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 16.35,
@@ -17,7 +17,7 @@
     "free_cash_flow": -9881095000.0
   },
   "ratios": {
-    "pe": 13.43,
+    "pe": 13.46,
     "pbv": 2.04,
     "roe_pct": 15.18,
     "roa_pct": 6.21,

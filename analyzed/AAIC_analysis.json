@@ -4,7 +4,7 @@
   "sector": "DIVERSIFIED FINANCIALS",
   "as_of_financials": "2026-09-30",
   "market_price": 74.2,
-  "market_source": "2026-12-29.csv",
+  "market_source": "trade_summary.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 12.41,

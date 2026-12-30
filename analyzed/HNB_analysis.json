@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "HNB.X0000",
   "sector": "BANKS",
   "as_of_financials": "2026-09-30",
-  "market_price": 341.5,
-  "market_source": "2026-12-29.csv",
+  "market_price": 343.75,
+  "market_source": "2026-12-30.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 80.79,
@@ -17,7 +17,7 @@
     "free_cash_flow": -115365020000.0
   },
   "ratios": {
-    "pe": 4.23,
+    "pe": 4.25,
     "pbv": 0.62,
     "roe_pct": 14.53,
     "roa_pct": 1.57,

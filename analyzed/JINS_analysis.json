@@ -1,10 +1,10 @@
 {
   "symbol": "JINS.N0000",
   "symbol_matched_in_csv": "JINS.N0000",
-  "sector": "DIVERSIFIED FINANCIALS",
+  "sector": "INSURANCE",
   "as_of_financials": "2026-09-30",
   "market_price": 36.4,
-  "market_source": "2026-12-31.csv",
+  "market_source": "trade_summary.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 3.2,

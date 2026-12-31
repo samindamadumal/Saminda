@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "UAL.N0000",
   "sector": "DIVERSIFIED FINANCIALS",
   "as_of_financials": "2026-09-30",
-  "market_price": 68.2,
-  "market_source": "2026-12-30.csv",
+  "market_price": 69.7,
+  "market_source": "2026-12-31.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 5.67,
@@ -17,8 +17,8 @@
     "free_cash_flow": 17250701000.0
   },
   "ratios": {
-    "pe": 12.03,
-    "pbv": 2.14,
+    "pe": 12.29,
+    "pbv": 2.19,
     "roe_pct": 17.78,
     "roa_pct": 2.46,
     "debt_to_equity": 0.04,

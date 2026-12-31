@@ -3,8 +3,8 @@
   "symbol_matched_in_csv": "SEYB.X0000",
   "sector": "BANKS",
   "as_of_financials": "2026-09-30",
-  "market_price": 61.6,
-  "market_source": "2026-12-30.csv",
+  "market_price": 61.9,
+  "market_source": "2026-12-31.csv",
   "price_stale": false,
   "price_source": "trade_summary_csv",
   "ttm_eps": 20.33,
@@ -17,7 +17,7 @@
     "free_cash_flow": 4374000000.0
   },
   "ratios": {
-    "pe": 3.03,
+    "pe": 3.04,
     "pbv": 0.44,
     "roe_pct": 14.52,
     "roa_pct": 1.28,
